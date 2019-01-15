@@ -14,7 +14,7 @@ static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int
 Successivement :
 1. nettoie la console,
 0. affiche le [titre](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-titre),
-0. affiche la [plateau](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau),
+0. affiche le [plateau](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau),
 0. affiche la [pioche](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-de-la-pioche).
 
 ---
