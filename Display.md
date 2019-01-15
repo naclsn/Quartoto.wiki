@@ -61,11 +61,22 @@ for (int j = 0; j < SIZE; j++) { /* Pour chaque ligne du tableau (incrément dan
 
 Le paramètre `pieceToPlace` permet de préciser une pièce à afficher sur le coté de la grille (affichage réalisé lorsque `j == 1`.
 
-Le paramètre `highlighted` permet de précisée des coordonnes pour lesquelles la couleur de fond doit être modifiée cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors de lu placement de la pièce.
+Le paramètre `highlighted` permet de précisée des coordonnes pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors du placement de la pièce.
 
 ---
 
 ## Affichage de la pioche
+
+Fonction:
+```C#
+static void DisplayPiecesLeft(int pieceToPlace=EMPTY, int highlighted=-1)
+```
+
+Cette fonction s'appui également sur la fonction `DetailPiece` pour afficher les pièce restantes (la pioche) au bas de la page. De même, on stock d'abord les détails et les couleurs associées avant d'afficher ligne par ligne en changeant de couleur à chaque fois que nécessaire.
+
+Le paramètre `pieceToPlace` est nécessaire pour préciser quelle pièce ne doit pas être affichée : la pièce en question étant la pièce "en transit" (que le joueur à choisis pour le suivant), elle est encore techiquement dans la pioche (puisque pas encore sur le plateau) mais elle est dans la main du suivant et sera donc afficher au coté de la grille ([là](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau)).
+
+Le paramètre `highlighted` permet de précisée la pièce pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors du choix de la pièce.
 
 ---
 
