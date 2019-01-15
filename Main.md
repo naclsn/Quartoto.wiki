@@ -50,9 +50,9 @@ L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 
 Le chagement du jeux s'effectue depuis la fonction `Main`, dans les fonctions :
 ```C#
-static void LoadConfig()
-static void LoadGraphics()
-static void Initialize()
+static void LoadConfig();
+static void LoadGraphics();
+static void Initialize();
 ```
 
 La première fonction charge les constantes `SIZE` et `TILE_SIZE` depuis le fichier de configuration `config.txt`. Le premier paramètre est correspond à la taille du plateau et influence donc le nombre de pièce (ainsi que les bits pertinents), le second est exploiter dans la partie [affichage](https://github.com/PictElm/Quartoto/wiki/Display) ainsi que la deuxième fonction.
@@ -63,9 +63,9 @@ La fonction `Initialize` est détailler dans le fonctionnement d'une partie (voi
 
 ## Fin de partie
 
-Fonction associée: 
+Fonction associée : 
 ```C#
-static bool IsFinished(int[] lastPlacePosXY, bool testForSquares=false)
+static bool IsFinished(int[] lastPlacePosXY, bool testForSquares=false);
 ```
 
 La détection de la fin de partie s'effectue sur la ligne, la colonne et (s'il y a lieux) la(es) diagonale(s) sur laquelle la pièce vient d'être placer.
