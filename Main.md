@@ -44,14 +44,17 @@ L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 
 ## Fin de partie
 
-Fonction associer: 
+Fonction associée: 
 ```C#
 static bool IsFinished(int[] lastPlacePosXY, bool testForSquares=false)
 ```
 
 La détection de la fin de partie s'effectue sur la ligne, la colonne et (s'il y a lieux) la(es) diagonale(s) sur laquelle la pièce vient d'être placer.
 Cette détection fonctionne sur le principe d'un teste logique `&` cumulatif ; imaginons la situation suivant :
+
 0010 | 1011 | 1110 | 0110
+--- | --- | --- | ---
+
 Ce tableau représente une rangée a tester (il peut s’agir d'une colonne, ligne ou diagonale) sur laquelle nous allons itéré notre test logique :
 * initialisation de `flags = 1111 1111`
 * pour chaque pièce `piece` de la rangée : `flags&= ~piece << SIZE | piece`
@@ -59,7 +62,10 @@ Ce tableau représente une rangée a tester (il peut s’agir d'une colonne, lig
 
 Explication :
 la variable `flags` est découper en 2 paquet de 4 bits :
+
 le premier compte les `0` | le second compte les `1`
+--- | ---
+
 Prenons la première pièce : `0010`. Le test logique devient :
 `flags&= (1101 0000) | (0000 0010)`
 ce qui revient à faire successivement:
