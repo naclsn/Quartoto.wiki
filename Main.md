@@ -2,7 +2,7 @@
 
 ![Main code map](https://raw.githubusercontent.com/PictElm/Quartoto/master/images/codeMap_main.png)
 
-## Le format du plateau
+## Format du plateau
 
 Le plateau du jeux est stocker dans un tableaux multidimensionnels d'entier, et les pièce restant dans un autre tableaux simple :
 ```C#
@@ -41,3 +41,7 @@ L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 * Les test logique de fin de partie correspondent simplement à des tests logiques 'et' cummulatifs (voir [Fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie))
 * Le chargement des chaînes de caractères correspondant à l'affichage des chaque pièces est simplifié (voir [Affichage](https://github.com/PictElm/Quartoto/wiki/Main#Affichage))
 * On peut étendre le principe du Quarto à un plateau de 2x2, 4x4, 8x8 ou même plus, en utilisant les `SIZE` premier bits.
+
+## Fin de partie
+
+## Affichage
