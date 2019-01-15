@@ -59,6 +59,10 @@ for (int j = 0; j < SIZE; j++) { /* Pour chaque ligne du tableau (incrément dan
 }
 ```
 
+Le paramètre `pieceToPlace` permet de préciser une pièce à afficher sur le coté de la grille (affichage réalisé lorsque `j == 1`.
+
+Le paramètre `highlighted` permet de précisée des coordonnes pour lesquelles la couleur de fond doit être modifiée cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors de lu placement de la pièce.
+
 ---
 
 ## Affichage de la pioche
