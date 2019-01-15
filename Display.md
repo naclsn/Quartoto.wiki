@@ -4,6 +4,33 @@
 
 ---
 
+## Affichage du jeux
+
+Fonction :
+```C#
+static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int[] selectedTile)
+```
+
+Successivement :
+1. nettoie la console,
+0. affiche le [titre](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-titre),
+0. affiche la [plateau](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau),
+0. affiche la [pioche](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-de-la-pioche).
+
+---
+
+## `Print` et `Println`
+
+```C#
+static void Print(Object c, ConsoleColor bg=MAIN_BG, ConsoleColor fg=MAIN_FG)
+static void Println(Object c=null, ConsoleColor bg=MAIN_BG, ConsoleColor fg=MAIN_FG)
+```
+
+Ces fonction on pour tache d'afficher l'objet passer en paramètre, avec pour couleur de fond `bg` et pour couleur de police `fg`. La couleur de la console n'est modifiée que si nécessaire (si la couleur d'affichage de l'objet précédent est la même que celle du nouveau, la couleur de la console n'est pas modifiée inutilement).
+La fonction `Println` ajout automatiquement un retour à la ligne.
+
+---
+
 ## Affichage du titre
 
 Fonction :
@@ -11,7 +38,7 @@ Fonction :
 static void DisplayTitle(String comment="")
 ```
 
-Affiche le ~~zouli~~ titre en haut de chaque page du jeux.
+Affiche le ~~zouli~~ titre en haut de chaque page du jeux, ainsi que le commentaire qui contient ordinairement le nom du joueur actuel.
 
 ---
 
