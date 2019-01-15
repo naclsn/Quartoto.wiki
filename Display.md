@@ -114,3 +114,29 @@ Fonction :
 static void LoadGraphics()
 ```
 
+Charge les détails des pièces depuis le ficher `pieces.txt`.
+Les détails de chaque pièces sont stockés dans le tableau `piecesTextures`. Comme les pièce sont représenté (du point de vu du jeux) comme étant des entier de `0` à `SIZE * SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Format-du-plateau)), chaque pièce est également l'indice de ses détails dans ce tableau.
+
+Dans ce fichier, chaque ligne représente une pièce. Cet pièce est alors découpée horizontalement et chaque ligne est séparée par des `,` (virgule).
+Ainsi lors du chargement :
+
+` ▄▄ ,█  █,█  █, ▀▀ `
+
+devient
+
+```
+ ▄▄ 
+█  █
+█  █
+ ▀▀ 
+```
+
+L’intérêt de cette mécanique de chargement réside dans :
+* Alléger l’exécutable.
+* Charger les pièce dans l'ordre.
+* Permettre des modification.
+* Ajouter une souplesse :
+
+Si,  pour une raison quelconque, vous décidiez de faire un Quarto sur un plateau de 8 par 8, vous auriez à:
+1. modifier la valeur de `SIZE` dans le fichier `config.txt`,
+0. ajouter le nombre de pièces nécessaire dans le fichier `pieces.txt`, rangées par ordre de caractéristiques puisque chaque pièce doit être sont propre indice dans le tableau `piecesTextures` (non, c'est pas si simple).
