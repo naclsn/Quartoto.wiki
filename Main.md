@@ -2,6 +2,8 @@
 
 ![Main code map](https://raw.githubusercontent.com/PictElm/Quartoto/master/images/codeMap_main.png)
 
+---
+
 ## Format du plateau
 
 Le plateau du jeux est stocker dans un tableaux multidimensionnels d'entier, et les pièce restant dans un autre tableaux simple :
@@ -41,6 +43,23 @@ L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 * Les test logique de fin de partie correspondent simplement à des tests logiques 'et' cummulatifs (voir [Fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie))
 * Le chargement des chaînes de caractères correspondant à l'affichage des chaque pièces est simplifié (voir [Affichage](https://github.com/PictElm/Quartoto/wiki/Display))
 * On peut étendre le principe du Quarto à un plateau de 2x2, 4x4, 8x8 ou même plus, en utilisant les `SIZE` premier bits.
+
+---
+
+## Chargement du jeux
+
+Le chagement du jeux s'effectue depuis la fonction `Main`, dans les fonctions :
+```C#
+static void LoadConfig()
+static void LoadGraphics()
+static void Initialize()
+```
+
+La première fonction charge les constantes `SIZE` et `TILE_SIZE` depuis le fichier de configuration `config.txt`. Le premier paramètre est correspond à la taille du plateau et influence donc le nombre de pièce (ainsi que les bits pertinents), le second est exploiter dans la partie [affichage](https://github.com/PictElm/Quartoto/wiki/Display) ainsi que la deuxième fonction.
+
+La fonction `Initialize` est détailler dans le fonctionnement d'une partie (voir [Partie](https://github.com/PictElm/Quartoto/wiki/Game)
+
+---
 
 ## Fin de partie
 
