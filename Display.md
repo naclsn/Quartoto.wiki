@@ -33,6 +33,32 @@ La fonction `DetailPiece` revoie une copie des détails de la pièce passée en 
 
 ## Affichage du plateau
 
+Fonction :
+```C#
+static String[] DisplayGrid(int pieceToPlace=EMPTY, params int[] highlighted)
+```
+
+La fonction d'affichage du plateau contient la logique nécessaire à l'affichage _ligne par ligne_ du plateau en attribuant la bonne couleur à la bonne case.
+Pour ce faire, on construit d'abord deux tableaux :
+1. pour stocker les détails de la pièce aux coordonnées `i`, `j`,
+0. pour stocker la couleur à l'affichage de la pièce aux coordonnées `i`, `j`.
+
+Suite à quoi une tête de lecture classique affiche caractères dans l'ordre, en incuant les caractères séparateur `SEP_VE` (vertical), `SEP_HZ` (horizontal) et `SEP_CX` (de croisement) :
+```C#
+for (int j = 0; j < SIZE; j++) { /* Pour chaque ligne du tableau (incrément dans le sens des colonnes). */
+    // Affichage d'une ligne de caractères.
+    for (int k = 0; k < TILE_SIZE; k++) { /* Pour chaque ligne de détail de pièce. */
+        // Ajoute les indice de début de ligne.
+        Print((k == 0 ? (char)('a' + j) : ' ') + " ");
+
+        for (int i = 0; i < SIZE; i++) { /* Pour chaque colonne du tableau. */
+            Print(SEP_VE); // Affiche les séparateurs verticaux dans la couleur principale.
+            Print(lines[i, j][k], colors[i, j]); // Affiche la ligne de detail `k` de la pièce aux coordonnées `i`, `j`.
+        }
+    }
+}
+```
+
 ---
 
 ## Affichage de la pioche
