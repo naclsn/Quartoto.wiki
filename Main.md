@@ -56,9 +56,9 @@ Cette détection fonctionne sur le principe d'un teste logique `&` cumulatif ; i
 --- | --- | --- | ---
 
 Ce tableau représente une rangée a tester (il peut s’agir d'une colonne, ligne ou diagonale) sur laquelle nous allons itéré notre test logique :
-* initialisation de `flags = 1111 1111`
-* pour chaque pièce `piece` de la rangée : `flags&= ~piece << SIZE | piece`
-* à la fin `flags = 0000 0010` donc il y a un **Quarto**
+* initialisation de `flags = 1111 1111`,
+* pour chaque pièce `piece` de la rangée : `flags&= ~piece << SIZE | piece`,
+* à la fin `flags = 0000 0010` donc il y a un **Quarto**.
 
 Explication :
 la variable `flags` est découper en 2 paquet de 4 bits :
@@ -66,9 +66,33 @@ la variable `flags` est découper en 2 paquet de 4 bits :
 le premier compte les `0` | le second compte les `1`
 --- | ---
 
-Prenons la première pièce : `0010`. Le test logique devient :
-`flags&= (1101 0000) | (0000 0010)`
-ce qui revient à faire successivement:
+Prenons la première pièce : `0010`. Le test logique devient : `flags&= (1101 0000) | (0000 0010)`, ce qui revient à faire successivement (selon lois de De Morgan) :
 1. `1111 1111 & 1101 0000 = 1101 0000`
 0. `1111 1111 & 0000 0010 = 0000 0010`
-0. `1101 0010`
+0. `1101 0000 | 0000 0010 = 1101 0010`
+Ainsi `flags = 1101 0010`.
+
+Puis avec la seconde pièce : `1011` :
+1. `1101 0010 & 0100 0000 = 0100 0000`
+0. `1101 0010 & 0000 1011 = 0000 0010`
+0. `0100 0000 | 0000 0010 = 0100 0010`
+Ainsi `flags = 0100 0010`.
+
+On observe donc rapidement que les deux premières pièces on en commun (en comptant à partir du bit de pois faible, à droite) :
+* le bit 3 à 0 -> les deux pièces sont petites,
+* le bit 2 à 1 -> les deux pièces sont carrées.
+Mais plus rapidement encore : `flags != 0` <=> "les pièces on au moins une caractéristique en commun".
+
+En continuant le test, on obtient finalement `flags = 0000 0010` -> toute les pièces de la rangée sont carrées ! Et toujours `flags != 0` <=> "les pièces on au moins une caractéristique en commun", donc il y a un **Quarto**.
+
+Cet algorithme peut par être long à mètre en place et peut optimal ; pourtant, comme la manipulation bit-à-bit est le poins fort d'un l'ordinateur, cet algorithme est très rapide et léger :
+```C#
+// Pour des raisons d'optimisation, la boucle se termine dès lors qu'il ne peut pas y avoir
+// de caractéristique commune ; e.g.:  0001 ;  1000 ;  .. (le reste n'import pas).
+for (int k = 0; k < SIZE && flagsLine != 0; k++) {
+    // Test cumulatif sur toute la ligne.
+    if (flagsLine != 0 && grid[lastPlacePosXY[0], k] != EMPTY)
+        flagsLine&= ~grid[lastPlacePosXY[0], k] << SIZE | grid[lastPlacePosXY[0], k];
+    else flagsLine = 0;
+}
+```
