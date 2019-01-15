@@ -70,17 +70,20 @@ Prenons la première pièce : `0010`. Le test logique devient : `flags&= (1101 0
 1. `1111 1111 & 1101 0000 = 1101 0000`
 0. `1111 1111 & 0000 0010 = 0000 0010`
 0. `1101 0000 | 0000 0010 = 1101 0010`
+
 Ainsi `flags = 1101 0010`.
 
 Puis avec la seconde pièce : `1011` :
 1. `1101 0010 & 0100 0000 = 0100 0000`
 0. `1101 0010 & 0000 1011 = 0000 0010`
 0. `0100 0000 | 0000 0010 = 0100 0010`
+
 Ainsi `flags = 0100 0010`.
 
 On observe donc rapidement que les deux premières pièces on en commun (en comptant à partir du bit de pois faible, à droite) :
 * le bit 3 à 0 -> les deux pièces sont petites,
 * le bit 2 à 1 -> les deux pièces sont carrées.
+
 Mais plus rapidement encore : `flags != 0` <=> "les pièces on au moins une caractéristique en commun".
 
 En continuant le test, on obtient finalement `flags = 0000 0010` -> toute les pièces de la rangée sont carrées ! Et toujours `flags != 0` <=> "les pièces on au moins une caractéristique en commun", donc il y a un **Quarto**.
@@ -96,3 +99,5 @@ for (int k = 0; k < SIZE && flagsLine != 0; k++) {
     else flagsLine = 0;
 }
 ```
+
+La détection de la fin de partie ne s'effectue que sur la ligne, la colonne et (s'il y a lieux) la(es) diagonale(s) sur laquelle la pièce vient d'être placer. `lastPlacePosXY` correspond à la position de cette pièce.
