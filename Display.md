@@ -4,7 +4,7 @@
 
 ---
 
-## Affichage du jeux
+## Affichage du jeu
 
 Fonction :
 ```C#
@@ -26,7 +26,7 @@ static void Print(Object c, ConsoleColor bg=MAIN_BG, ConsoleColor fg=MAIN_FG);
 static void Println(Object c=null, ConsoleColor bg=MAIN_BG, ConsoleColor fg=MAIN_FG);
 ```
 
-Ces fonction on pour tache d'afficher l'objet passer en paramètre, avec pour couleur de fond `bg` et pour couleur de police `fg`. La couleur de la console n'est modifiée que si nécessaire (si la couleur d'affichage de l'objet précédent est la même que celle du nouveau, la couleur de la console n'est pas modifiée inutilement).
+Ces fonction ont pour tâche d'afficher l'objet passer en paramètre, avec pour couleur de fond `bg` et pour couleur de police `fg`. La couleur de la console n'est modifiée que si nécessaire (si la couleur d'affichage de l'objet précédent est la même que celle du nouveau, la couleur de la console n'est pas modifiée inutilement).
 La fonction `Println` ajout automatiquement un retour à la ligne.
 
 ---
@@ -38,7 +38,7 @@ Fonction :
 static void DisplayTitle(String comment="");
 ```
 
-Affiche le ~~zouli~~ titre en haut de chaque page du jeux, ainsi que le commentaire qui contient ordinairement le nom du joueur actuel.
+Affiche le ~~zouli~~ titre en haut de chaque page du jeu, ainsi que le commentaire qui contient ordinairement le nom du joueur actuel.
 
 ---
 
@@ -86,9 +86,9 @@ for (int j = 0; j < SIZE; j++) { /* Pour chaque ligne du tableau (incrément dan
 }
 ```
 
-Le paramètre `pieceToPlace` permet de préciser une pièce à afficher sur le coté de la grille (affichage réalisé lorsque `j == 1`.
+Le paramètre `pieceToPlace` permet de préciser une pièce à afficher sur le côté de la grille (affichage réalisé lorsque `j == 1`.
 
-Le paramètre `highlighted` permet de précisée des coordonnes pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors du placement de la pièce.
+Le paramètre `highlighted` permet de précisée des coordonnes pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalité est utilisée pour indiquer la position du curseur à l'utilisateur lors du placement de la pièce.
 
 ---
 
@@ -99,11 +99,11 @@ Fonction:
 static void DisplayPiecesLeft(int pieceToPlace=EMPTY, int highlighted=-1);
 ```
 
-Cette fonction s'appui également sur la fonction `DetailPiece` pour afficher les pièce restantes (la pioche) au bas de la page. De même, on stock d'abord les détails et les couleurs associées avant d'afficher ligne par ligne en changeant de couleur à chaque fois que nécessaire.
+Cette fonction s'appuie également sur la fonction `DetailPiece` pour afficher les pièces restantes (la pioche) au bas de la page. De même, on stock d'abord les détails et les couleurs associées avant d'afficher ligne par ligne en changeant de couleur à chaque fois que nécessaire.
 
-Le paramètre `pieceToPlace` est nécessaire pour préciser quelle pièce ne doit pas être affichée : la pièce en question étant la pièce "en transit" (que le joueur à choisis pour le suivant), elle est encore techiquement dans la pioche (puisque pas encore sur le plateau) mais elle est dans la main du suivant et sera donc afficher au coté de la grille ([là](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau)).
+Le paramètre `pieceToPlace` est nécessaire pour préciser quelle pièce ne doit pas être affichée : la pièce en question étant la pièce "en transit" (que le joueur à choisis pour le suivant), elle est encore techiquement dans la pioche (puisque pas encore sur le plateau) mais elle est dans la main du suivant et sera donc afficher au côté de la grille ([là](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-plateau)).
 
-Le paramètre `highlighted` permet de précisée la pièce pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalités est utilisée pour indiquer la position du curseur à l'utilisateur lors du choix de la pièce.
+Le paramètre `highlighted` permet de précisée la pièce pour lesquelles la couleur de fond doit être modifiée. Cette fonctionnalité est utilisée pour indiquer la position du curseur à l'utilisateur lors du choix de la pièce.
 
 ---
 
@@ -114,8 +114,8 @@ Fonction :
 static void LoadGraphics();
 ```
 
-Charge les détails des pièces depuis le ficher `pieces.txt`.
-Les détails de chaque pièces sont stockés dans le tableau `piecesTextures`. Comme les pièce sont représenté (du point de vu du jeux) comme étant des entier de `0` à `SIZE * SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Format-du-plateau)), chaque pièce est également l'indice de ses détails dans ce tableau.
+Charge les détails des pièces depuis le fichier `pieces.txt`.
+Les détails de chaque pièces sont stockés dans le tableau `piecesTextures`. Comme les pièce sont représenté (du point de vue du jeux) comme étant des entier de `0` à `SIZE * SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Format-du-plateau)), chaque pièce est également l'indice de ses détails dans ce tableau.
 
 Dans ce fichier, chaque ligne représente une pièce. Cet pièce est alors découpée horizontalement et chaque ligne est séparée par des `,` (virgule).
 Ainsi lors du chargement :
@@ -133,10 +133,10 @@ devient
 
 L’intérêt de cette mécanique de chargement réside dans :
 * Alléger l’exécutable.
-* Charger les pièce dans l'ordre.
-* Permettre des modification.
+* Charger les pièces dans l'ordre.
+* Permettre des modifications.
 * Ajouter une souplesse :
 
 Si,  pour une raison quelconque, vous décidiez de faire un Quarto sur un plateau de 8 par 8, vous auriez à:
 1. modifier la valeur de `SIZE` dans le fichier `config.txt`,
-0. ajouter le nombre de pièces nécessaire dans le fichier `pieces.txt`, rangées par ordre de caractéristiques puisque chaque pièce doit être sont propre indice dans le tableau `piecesTextures` (non, c'est pas si simple).
+0. ajouter le nombre de pièces nécessaire dans le fichier `pieces.txt`, rangées par ordre de caractéristiques puisque chaque pièce doit être son propre indice dans le tableau `piecesTextures` (oui, c’est compliqué).
