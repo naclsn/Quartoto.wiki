@@ -6,7 +6,7 @@
 
 ## Format du plateau
 
-Le plateau du jeux est stocker dans un tableaux multidimensionnels d'entier, et les pièce restant dans un autre tableaux simple :
+Le plateau du jeux est stocker dans un tableau multidimensionnel d'entiers, et les pièces restantes dans un autre tableau simple :
 ```C#
 // Stockage du plateau.
 static int[,] grid;
@@ -80,7 +80,7 @@ Ce tableau représente une rangée a tester (il peut s’agir d'une colonne, lig
 * à la fin `flags = 0000 0010` donc il y a un **Quarto**.
 
 Explication :
-la variable `flags` est découper en 2 paquet de 4 bits :
+la variable `flags` est découper en 2 paquet de `SIZE` bits :
 
 le premier compte les `0` | le second compte les `1`
 --- | ---
