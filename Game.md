@@ -8,7 +8,7 @@
 
 Le début de la chaque partie se trouve dans la fonction `Main`.
 
-##### Le premier joueur est choisis au hasard parmi `name1` et `name2` :
+#### Le premier joueur est choisis au hasard parmi `name1` et `name2` :
 
 Avant le lancement de la première partie, l'utilisateur doit indiquer si il joue contre l'ordinateur ou non. Dans le second cas, il rentre le nom des deux joueurs.
 Dans tous les cas les variables `name1` et `name2` contiennent le nom des participants.
@@ -22,7 +22,7 @@ if (0 < rng.Next(2)) {
 }
 ```
 
-##### Fonction d'initialisation de la table de jeux :
+#### Fonction d'initialisation de la table de jeux :
 ```C#
 static void Initialize();
 ```
@@ -31,14 +31,41 @@ Cette fonction s'occupe de :
 1. faire table rase (toute les cases du plateau `grid` initialisées à `EMPTY`),
 0. remettre toute les pièces dans la pioche (`piecesLefts` initialisée avec la liste des entiers de `0` à `SIZE * SIZE` exclus).
 
-##### Coucou :
-```C#
+---
 
+## Fin d'une partie
+
+&Agrave; la fin d'une partie, le nom du gagnant est retourner dans la chaine `winner` :
+```C#
+// Fait une partie.
+String winner = PlayGame(out turnCounter, name1, name2);
 ```
-static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int[] selectedTile);
+(Voir [ci dessous](https://github.com/PictElm/Quartoto/wiki/Game#Ordre-dun-tour) pour la fonction `PlayGame`.)
+
+#### Pour une partie contre l'ordinateur, 
+le paramètre `turnCounter` nous donne le nombre de tous nécessaire pour battre ou perdre contre l'IA. Cette donée permet d'adapter la difficulter de manière progressive et adaptée :
+```C#
+threshold += 100 / turnCounter * (winner == "Ordinateur" ? 1 : -1);
+if (threshold < 0)
+    threshold = 0;
+if (100 < threshold)
+    threshold = 100;
+```
+.. où `threshold` correspond au taux (en pour-cents) d'erreur de l'ordinateur.
+
+Ainsi :
+* si le joueur à rapidement gagner contre l'IA, il est indispensable d'adapter la difficulté rapidement,
+* si l'ordinateur met longtemps à défaire le joueur, c'est que l'IA a un niveaux proche de celui du joueur donc peut d'adaptation est nécessaire.
+Pour obtenir ces comportements, on fait varier le taux d'erreur avec `1 / turnCounter`.
+
 ---
 
 ## Ordre d'un tour
+
+Fonction :
+```C#
+static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int[] selectedTile);
+```
 
 ---
 
