@@ -64,8 +64,10 @@ Pour obtenir ces comportements, on fait varier le taux d'erreur avec `1 / turnCo
 
 Fonction :
 ```C#
-static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int[] selectedTile);
+static String PlayGame(out int turnCounter, String player1, String player2 = "Ordinateur")
 ```
+
+ 
 
 ---
 
