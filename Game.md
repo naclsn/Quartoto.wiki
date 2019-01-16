@@ -69,7 +69,7 @@ static String PlayGame(out int turnCounter, String player1, String player2 = "Or
 
 Chaque tour s'organise en :
 1. Mettre à jour le nom du joueur `currentPlayer`.
-0. Le joueur (ou l'ordinateur) choisit une case sur laquelle placer la pièce `storedPieceIndex`.
+0. Le joueur (ou l'ordinateur) choisit une case sur laquelle placer la pièce de la pioche indiquée par `storedPieceIndex`.
 0. On stock dans une variable s'il y a un **Quarto!** (voir la [fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie)).
 0. On récupère si il y avais un **Quarto!** au 1/2 tous précédent (puis qu'il est encore valide selon les règles).
 0. Le joueur (ou l'ordinateur) choisit une pièce dans la pioche ou l'option **Quarto!**.
@@ -85,7 +85,13 @@ Au premier tours (`storedPieceIndex = -1`), on passe la phase de placement de pi
 
 Lors de l'étape 3, on stocke s'il y a un **Quarto!** dans une variable `wasQuarto` qui pourra donc être utilisée au 1/2 tours d'après (lors de l'étape 4 du 1/2 tours d'après).
 
+Durant le "véritable calcul de la fin de partie", on prend en compte si le joueur à ou non utiliser l'option **Quarto!** ainsi que la présence ou non d'un **Quarto** sur le plateau datant de ce 1/2 tours ci ou du précédent :
 
+| A utilisée l'option | N'a pas utilisée l'option
+---|---|---
+Il y a un **Quarto!** | Le joueur gagne | La partie continue
+---|---|---
+Il n'y a pas **Quarto!** | Le joueur perd la partie | La  partie continue
 
 ---
 
