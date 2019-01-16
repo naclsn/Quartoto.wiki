@@ -67,7 +67,25 @@ Fonction :
 static String PlayGame(out int turnCounter, String player1, String player2 = "Ordinateur")
 ```
 
- 
+Chaque tour s'organise en :
+1. Mettre à jour le nom du joueur `currentPlayer`.
+0. Le joueur (ou l'ordinateur) choisit une case sur laquelle placer la pièce `storedPieceIndex`.
+0. On stock dans une variable s'il y a un **Quarto!** (voir la [fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie)).
+0. On récupère si il y avais un **Quarto!** au 1/2 tous précédent (puis qu'il est encore valide selon les règles).
+0. Le joueur (ou l'ordinateur) choisit une pièce dans la pioche ou l'option **Quarto!**.
+0. Le véritable calcul de la fin de partie a lieux ici.
+0. &Eacute;change le rôle des joueurs et relance un tours si la partie n'est pas finit.
+0. Si la pertie est finit, retourne le nom du joueur gagnant s'il y en a un, `"Arbitre"` sinon.
+
+#### Notes supplémentaires :
+
+"1/2 tours précédent" désigne le tours précédent de la boucle principale (celle ci dessus) qui correspond donc au moment ou le joueur précédent à jouer.
+
+Au premier tours (`storedPieceIndex = -1`), on passe la phase de placement de pièce (étape 2) puisque, selon les règles, le premier joueur choisis une pièce pour l'autre.
+
+Lors de l'étape 3, on stocke s'il y a un **Quarto!** dans une variable `wasQuarto` qui pourra donc être utilisée au 1/2 tours d'après (lors de l'étape 4 du 1/2 tours d'après).
+
+
 
 ---
 
