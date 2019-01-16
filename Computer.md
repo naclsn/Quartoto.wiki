@@ -21,7 +21,7 @@ Le paramètre `featureOffset` permet de préciser quelle caractéristique doit �
 
 Le paramètre `featureSwitch` est utiliser pour indiquer si on compte les occurrences de `1` ou de `0`.
 
-##### Premier exemples d'utilisation:
+#### Premier exemples d'utilisation:
 ```C#
 CountFeature(0, 0, "Diagonal", 3, false);
 
@@ -29,7 +29,7 @@ CountFeature(0, 0, "Diagonal", 3, false);
 Compte le nombre de `1` en bit `3` sur la diagonale, ce qui est équivalent à dire :
 > compte le nombre de grande pièce sur la diagonale.
 
-##### Second exemples d'utilisation:
+#### Second exemples d'utilisation:
 ```C#
 CountFeature(0, 2, "Line", 1, true);
 ```
