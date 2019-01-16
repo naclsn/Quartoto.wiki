@@ -57,7 +57,7 @@ static void Initialize();
 
 La première fonction charge les constantes `SIZE` et `TILE_SIZE` depuis le fichier de configuration `config.txt`. Le premier paramètre est correspond à la taille du plateau et influence donc le nombre de pièce (ainsi que les bits pertinents), le second est exploiter dans la partie [affichage](https://github.com/PictElm/Quartoto/wiki/Display) ainsi que la deuxième fonction.
 
-La fonction `Initialize` est détailler dans le fonctionnement d'une partie (voir [Partie](https://github.com/PictElm/Quartoto/wiki/Game)).
+La fonction `Initialize` est détailler dans le fonctionnement d'une partie (voir [Début d'une partie](https://github.com/PictElm/Quartoto/wiki/Game#D%C3%A9but-dune-partie)).
 
 ---
 
