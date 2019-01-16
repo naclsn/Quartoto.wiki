@@ -6,7 +6,7 @@
 
 ## Format du plateau
 
-Le plateau du jeux est stocker dans un tableau multidimensionnel d'entiers, et les pièces restantes dans un autre tableau simple :
+Le plateau du jeu est stocké dans un tableau multidimensionnel d'entiers, et les pièces restantes dans un autre tableau simple :
 ```C#
 // Stockage du plateau.
 static int[,] grid;
@@ -40,15 +40,15 @@ bool isPieceHaveHole = piece & FLAG_IS_HOLE != 0;
 
 L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 * La génération de la pioche (liste de toutes les pièces) correstpond  rempire la liste `piecesLefts` des entiers naturel de `0` à `SIZE * SIZE - 1` (nombre de case sur le plateau).
-* Les test logique de fin de partie correspondent simplement à des tests logiques 'et' cummulatifs (voir [Fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie))
+* Les tests logiques de fin de partie correspondent simplement à des tests logiques 'et' cummulatifs (voir [Fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie))
 * Le chargement des chaînes de caractères correspondant à l'affichage des chaque pièces est simplifié (voir [Affichage](https://github.com/PictElm/Quartoto/wiki/Display#Chargement))
 * On peut étendre le principe du Quarto à un plateau de 2x2, 4x4, 8x8 ou même plus, en utilisant les `SIZE` premier bits.
 
 ---
 
-## Chargement du jeux
+## Chargement du jeu
 
-Le chagement du jeux s'effectue depuis la fonction `Main`, dans les fonctions :
+Le chagement du jeu s'effectue depuis la fonction `Main`, dans les fonctions :
 ```C#
 static void LoadConfig();
 static void LoadGraphics();
@@ -74,13 +74,13 @@ Cette détection fonctionne sur le principe d'un teste logique `&` cumulatif ; i
 0010 | 1011 | 1110 | 0110
 --- | --- | --- | ---
 
-Ce tableau représente une rangée a tester (il peut s’agir d'une colonne, ligne ou diagonale) sur laquelle nous allons itéré notre test logique :
+Ce tableau représente une rangée à tester (il peut s’agir d'une colonne, ligne ou diagonale) sur laquelle nous allons itéré notre test logique :
 * initialisation de `flags = 1111 1111`,
 * pour chaque pièce `piece` de la rangée : `flags&= ~piece << SIZE | piece`,
 * à la fin `flags = 0000 0010` donc il y a un **Quarto**.
 
 Explication :
-la variable `flags` est découper en 2 paquet de `SIZE` bits :
+La variable `flags` est découper en 2 paquet de `SIZE` bits :
 
 le premier compte les `0` | le second compte les `1`
 --- | ---
@@ -103,14 +103,14 @@ On observe donc rapidement que les deux premières pièces on en commun (en comp
 * le bit 3 à 0 -> les deux pièces sont petites,
 * le bit 2 à 1 -> les deux pièces sont carrées.
 
-Mais plus rapidement encore : `flags != 0` <=> "les pièces on au moins une caractéristique en commun".
+Mais plus rapidement encore : `flags != 0` <=> "les pièces ont au moins une caractéristique en commun".
 
-En continuant le test, on obtient finalement `flags = 0000 0010` -> toute les pièces de la rangée sont carrées ! Et toujours `flags != 0` <=> "les pièces on au moins une caractéristique en commun", donc il y a un **Quarto**.
+En continuant le test, on obtient finalement `flags = 0000 0010` -> toute les pièces de la rangée sont carrées ! Et toujours `flags != 0` <=> "les pièces ont au moins une caractéristique en commun", donc il y a un **Quarto**.
 
-Cet algorithme peut par être long à mètre en place et peut optimal ; pourtant, comme la manipulation bit-à-bit est le poins fort d'un l'ordinateur, cet algorithme est très rapide et léger :
+Cet algorithme peut par être long à mettre en place et peut optimal ; pourtant, comme la manipulation bit-à-bit est le point fort d'un l'ordinateur, cet algorithme est très rapide et léger :
 ```C#
 // Pour des raisons d'optimisation, la boucle se termine dès lors qu'il ne peut pas y avoir
-// de caractéristique commune ; e.g.:  0001 ;  1000 ;  .. (le reste n'import pas).
+// de caractéristique commune ; e.g.:  0001 ;  1000 ;  .. (le reste n'importe pas).
 for (int k = 0; k < SIZE && flagsLine != 0; k++) {
     // Test cumulatif sur toute la ligne.
     if (flagsLine != 0 && grid[lastPlacePosXY[0], k] != EMPTY)
