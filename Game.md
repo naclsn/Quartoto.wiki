@@ -10,7 +10,7 @@ Le début de la chaque partie se trouve dans la fonction `Main`.
 
 #### Le premier joueur est choisis au hasard parmi `name1` et `name2` :
 
-Avant le lancement de la première partie, l'utilisateur doit indiquer si il joue contre l'ordinateur ou non. Dans le second cas, il rentre le nom des deux joueurs.
+Avant le lancement de la première partie, l'utilisateur doit indiquer s’il joue contre l'ordinateur ou non. Dans le second cas, il rentre le nom des deux joueurs.
 Dans tous les cas les variables `name1` et `name2` contiennent le nom des participants.
 ```C#
 // Choix aléatoire du premier joueur à commencer.
@@ -35,7 +35,7 @@ Cette fonction s'occupe de :
 
 ## Fin d'une partie
 
-&Agrave; la fin d'une partie, le nom du gagnant est retourner dans la chaine `winner` :
+&Agrave; la fin d'une partie, le nom du gagnant est retourné dans la chaine `winner` :
 ```C#
 // Fait une partie.
 String winner = PlayGame(out turnCounter, name1, name2);
@@ -65,7 +65,7 @@ if (100 < threshold)
 
 Ainsi :
 * si le joueur à rapidement gagner contre l'IA, il est indispensable d'adapter la difficulté rapidement,
-* si l'ordinateur met longtemps à défaire le joueur, c'est que l'IA a un niveaux proche de celui du joueur donc peut d'adaptation est nécessaire.
+* si l'ordinateur met longtemps à défaire le joueur, c'est que l'IA a un niveau proche de celui du joueur donc peut d'adaptation est nécessaire.
 Pour obtenir ces comportements, on fait varier le taux d'erreur avec `1 / turnCounter`.
 
 ---
@@ -81,19 +81,19 @@ Chaque tour s'organise en :
 1. Mettre à jour le nom du joueur `currentPlayer`.
 0. Le joueur (ou l'ordinateur) choisit une case sur laquelle placer la pièce de la pioche indiquée par `storedPieceIndex`.
 0. On stock dans une variable s'il y a un **Quarto!** (voir la [fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie)).
-0. On récupère si il y avais un **Quarto!** au 1/2 tous précédent (puis qu'il est encore valide selon les règles).
+0. On récupère si il y avait un **Quarto!** au 1/2 tous précédent (puis qu'il est encore valide selon les règles).
 0. Le joueur (ou l'ordinateur) choisit une pièce dans la pioche ou l'option **Quarto!**.
 0. Le véritable calcul de la fin de partie a lieux ici.
-0. &Eacute;change le rôle des joueurs et relance un tours si la partie n'est pas finit.
+0. &Eacute;change le rôle des joueurs et relance un tour si la partie n'est pas finit.
 0. Si la pertie est finit, retourne le nom du joueur gagnant s'il y en a un, `"Arbitre"` sinon.
 
 #### Notes supplémentaires :
 
-"1/2 tours précédent" désigne le tours précédent de la boucle principale (celle ci dessus) qui correspond donc au moment ou le joueur précédent à jouer.
+"1/2 tours précédent" désigne le tour précédent de la boucle principale (celle-ci dessus) qui correspond donc au moment où le joueur précédent à jouer.
 
-Au premier tours (`storedPieceIndex = -1`), on passe la phase de placement de pièce (étape 2) puisque, selon les règles, le premier joueur choisis une pièce pour l'autre.
+Au premier tour (`storedPieceIndex = -1`), on passe la phase de placement de pièce (étape 2) puisque, selon les règles, le premier joueur choisis une pièce pour l'autre.
 
-Lors de l'étape 3, on stocke s'il y a un **Quarto!** dans une variable `wasQuarto` qui pourra donc être utilisée au 1/2 tours d'après (lors de l'étape 4 du 1/2 tours d'après).
+Lors de l'étape 3, on stocke s'il y a un **Quarto!** dans une variable `wasQuarto` qui pourra donc être utilisée au 1/2 tour d'après (lors de l'étape 4 de 1/2 tour d'après).
 
 Durant le "véritable calcul de la fin de partie", on prend en compte si le joueur à ou non utiliser l'option **Quarto!** ainsi que la présence ou non d'un **Quarto** sur le plateau datant de ce 1/2 tours ci ou du précédent :
 
@@ -111,7 +111,7 @@ Fonction :
 static int[] ChooseTile(int pieceToPlace);
 ```
 
-Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Placer-une-pi%C3%A8ce)) retourne un tableau de 2 entiers : `new int { x, y }`. Ces coordonnées représente la case ciblée où il veut placer sa pièce.
+Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Placer-une-pi%C3%A8ce)) retourne un tableau de 2 entiers : `new int { x, y }`. Ces coordonnées représentent la case ciblée où il veut placer sa pièce.
 
 On utilise alors `Console.ReadKey(true).Key` pour récupérer la touche entrée par l'utilisateur (`true` permet de désactiver l'affichage de la touche).
 On peut alors comparer cette valeur à :
@@ -121,9 +121,9 @@ On peut alors comparer cette valeur à :
 * `ConsoleKey.UpArrow` pour le déplacement en haut (`x--`),
 * `ConsoleKey.Enter` pour quitter la boucle et retourner les coordonnées.
 
-La valeur de `x` et `y` n'est modifiée que si elle reste dans l'intervalle [`0`, `SIZE - 1`]. Si l'utilisateur appui sur entrer, la boucle ne ce termine que si la case aux coordonées `x`, `y` est vide (contient `EMPTY`).
+La valeur de `x` et `y` n'est modifiée que si elle reste dans l'intervalle [`0`, `SIZE - 1`]. Si l'utilisateur appui sur entrer, la boucle ne se termine que si la case aux coordonées `x`, `y` est vide (contient `EMPTY`).
 
-&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeux avec les nouvelles coordonnées pour mettre a jours l'interface.
+&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeu avec les nouvelles coordonnées pour mettre à jours l'interface.
 
 ---
 
@@ -134,7 +134,7 @@ Fonction :
 static int ChoosePiece();
 ```
 
-Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Choisir-une-pi%C3%A8ce)) retourne un indice dans la pioche. S'il y a au moins une pièce sur le plateau, l'option **Quarto!** correspond au premier indice hors du tableau des pièce restantes `piecesLefts`.
+Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Choisir-une-pi%C3%A8ce)) retourne un indice dans la pioche. S'il y a au moins une pièce sur le plateau, l'option **Quarto!** correspond au premier indice hors du tableau des pièces restantes `piecesLefts`.
 
 On utilise encore `Console.ReadKey(true).Key` :
 * `ConsoleKey.RightArrow` et `ConsoleKey.DownArrow` pour le déplacement à droite (`cursor++`),
@@ -143,4 +143,4 @@ On utilise encore `Console.ReadKey(true).Key` :
 
 La valeur de `cursor` n'est modifiée que si elle reste dans l'intervalle [`0`, `edge - 1`]. La valeur de `edge` dépend de l'avencement dans la partie : s'il y a au moins une pièce sur le plateau, `edge = piecesLefts.Length + 1` puisque l'option **Quarto!** correspond au premier indice hors du tableau `piecesLefts`. (Sinon `edge = piecesLefts.Length`.)
 
-&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeux avec le nouvel indice pour mettre a jours l'interface.
+&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeu avec le nouvel indice pour mettre à jours l'interface.
