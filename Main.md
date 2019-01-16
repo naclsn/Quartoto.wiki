@@ -16,7 +16,7 @@ static int[] piecesLefts;
 
 Chaque pièce est représentée par un entier de façon à ce que chaque bit corresponde à une caractéristique. Le lien entre le bit, sa valeur et la caractéristique correspondante est fait à l'aide d'opération bit-à-bit avec les drapeaux :
 ```C#
-// Drapeaux utilisées pour une partie normale (4x4, fonctionne en deçà mais pas en delà).
+// Drapeaux utilisées pour une partie normale (4x4).
 const int FLAG_IS_COL1 = 1;
 const int FLAG_IS_SQRE = 2;
 const int FLAG_IS_TALL = 4;
