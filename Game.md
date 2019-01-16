@@ -6,6 +6,36 @@
 
 ## Début d'une partie
 
+Le début de la chaque partie se trouve dans la fonction `Main`.
+
+##### Le premier joueur est choisis au hasard parmi `name1` et `name2` :
+
+Avant le lancement de la première partie, l'utilisateur doit indiquer si il joue contre l'ordinateur ou non. Dans le second cas, il rentre le nom des deux joueurs.
+Dans tous les cas les variables `name1` et `name2` contiennent le nom des participants.
+```C#
+// Choix aléatoire du premier joueur à commencer.
+rng = new Random();
+if (0 < rng.Next(2)) {
+    String tmp = name1;
+    name1 = name2;
+    name2 = tmp;
+}
+```
+
+##### Fonction d'initialisation de la table de jeux :
+```C#
+static void Initialize();
+```
+
+Cette fonction s'occupe de :
+1. faire table rase (toute les cases du plateau `grid` initialisées à `EMPTY`),
+0. remettre toute les pièces dans la pioche (`piecesLefts` initialisée avec la liste des entiers de `0` à `SIZE * SIZE` exclus).
+
+##### Coucou :
+```C#
+
+```
+static void DisplayGame(int pieceToPlace=EMPTY, int selectedPiece=-1, params int[] selectedTile);
 ---
 
 ## Ordre d'un tour
@@ -21,7 +51,7 @@ static int[] ChooseTile(int pieceToPlace);
 
 Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Placer-une-pi%C3%A8ce)) retourne un tableau de 2 entiers : `new int { x, y }`. Ces coordonnées représente la case ciblée où il veut placer sa pièce.
 
-On utilise alors `Console.ReadKey(true).Key` pour récupérer la touche entrée par l'utilisateur (`true` permet de ne pas l'afficher en même temps).
+On utilise alors `Console.ReadKey(true).Key` pour récupérer la touche entrée par l'utilisateur (`true` permet de désactiver l'affichage de la touche).
 On peut alors comparer cette valeur à :
 * `ConsoleKey.RightArrow` pour le déplacement à droite (`x++`),
 * `ConsoleKey.LeftArrow` pour le déplacement à gauche (`x--`),
