@@ -22,7 +22,7 @@ if (0 < rng.Next(2)) {
 }
 ```
 
-#### Fonction d'initialisation de la table de jeux :
+#### Fonction d'initialisation de la table de jeu :
 ```C#
 static void Initialize();
 ```
@@ -123,7 +123,7 @@ On peut alors comparer cette valeur à :
 
 La valeur de `x` et `y` n'est modifiée que si elle reste dans l'intervalle [`0`, `SIZE - 1`]. Si l'utilisateur appui sur entrer, la boucle ne se termine que si la case aux coordonées `x`, `y` est vide (contient `EMPTY`).
 
-&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeu avec les nouvelles coordonnées pour mettre à jours l'interface.
+&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeu) du jeu avec les nouvelles coordonnées pour mettre à jours l'interface.
 
 ---
 
@@ -143,4 +143,4 @@ On utilise encore `Console.ReadKey(true).Key` :
 
 La valeur de `cursor` n'est modifiée que si elle reste dans l'intervalle [`0`, `edge - 1`]. La valeur de `edge` dépend de l'avencement dans la partie : s'il y a au moins une pièce sur le plateau, `edge = piecesLefts.Length + 1` puisque l'option **Quarto!** correspond au premier indice hors du tableau `piecesLefts`. (Sinon `edge = piecesLefts.Length`.)
 
-&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeux) du jeu avec le nouvel indice pour mettre à jours l'interface.
+&Agrave; chaque fois que l'utilisateur déplace le curseur, on fait appelle à la fonction d'[affichage](https://github.com/PictElm/Quartoto/wiki/Display#Affichage-du-jeu) du jeu avec le nouvel indice pour mettre à jours l'interface.
