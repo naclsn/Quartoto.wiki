@@ -87,10 +87,9 @@ Lors de l'étape 3, on stocke s'il y a un **Quarto!** dans une variable `wasQuar
 
 Durant le "véritable calcul de la fin de partie", on prend en compte si le joueur à ou non utiliser l'option **Quarto!** ainsi que la présence ou non d'un **Quarto** sur le plateau datant de ce 1/2 tours ci ou du précédent :
 
-| A utilisée l'option | N'a pas utilisée l'option
----|---|---
+x | A utilisée l'option | N'a pas utilisée l'option
+--- | --- | ---
 Il y a un **Quarto!** | Le joueur gagne | La partie continue
----|---|---
 Il n'y a pas **Quarto!** | Le joueur perd la partie | La  partie continue
 
 ---
