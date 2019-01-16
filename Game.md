@@ -6,6 +6,18 @@
 
 ## Placer une pièce
 
+Fonction :
+```C#
+static int[] ChooseTile(int pieceToPlace);
+```
+
+
+
 ---
 
 ## Choisir une pièce
+
+Fonction :
+```C#
+static int ChoosePiece();
+```
