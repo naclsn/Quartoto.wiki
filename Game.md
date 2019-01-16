@@ -42,6 +42,16 @@ String winner = PlayGame(out turnCounter, name1, name2);
 ```
 (Voir [ci dessous](https://github.com/PictElm/Quartoto/wiki/Game#Ordre-dun-tour) pour la fonction `PlayGame`.)
 
+#### De manière générale,
+les nom sont inversés si nécessaire de façon à ce que le perdant commence la prochaine partie :
+```C#
+// Au prochain tour, le perdant commance.
+name1 = winner == name1 ? name2 : name1;
+name2 = winner;
+```
+
+Le programme demande ensuite si le(s) participant(s) souhait(ent) faire une nouvelle partie.
+
 #### Pour une partie contre l'ordinateur, 
 le paramètre `turnCounter` nous donne le nombre de tous nécessaire pour battre ou perdre contre l'IA. Cette donée permet d'adapter la difficulter de manière progressive et adaptée :
 ```C#
