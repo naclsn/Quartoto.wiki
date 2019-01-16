@@ -110,7 +110,7 @@ En continuant le test, on obtient finalement `flags = 0000 0010` -> toute les pi
 Cet algorithme peut par être long à mettre en place et peut optimal ; pourtant, comme la manipulation bit-à-bit est le point fort d'un l'ordinateur, cet algorithme est très rapide et léger :
 ```C#
 // Pour des raisons d'optimisation, la boucle se termine dès lors qu'il ne peut pas y avoir
-// de caractéristique commune ; e.g.:  0001 ;  1000 ;  .. (le reste n'importe pas).
+// de caractéristique commune ; e.g.:  0011 ;  1100 ;  .. (le reste n'importe pas).
 for (int k = 0; k < SIZE && flagsLine != 0; k++) {
     // Test cumulatif sur toute la ligne.
     if (flagsLine != 0 && grid[lastPlacePosXY[0], k] != EMPTY)
