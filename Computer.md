@@ -45,7 +45,7 @@ Fonction :
 static int[] ComputerChooseTile(int pieceToPlace, int randomThreshold=100);
 ```
 
-Équivalent pour l'ordinateur de la fonction utilisée par le joueur [ici](https://github.com/PictElm/Quartoto/wiki/Game#Placer-une-pièce).
+Équivalent pour l'ordinateur de la fonction utilisée par le [joueur](https://github.com/PictElm/Quartoto/wiki/Game#Placer-une-pi%C3%A8ce).
 
 Cette fonction tire un nombre aléatoire entre 0 et 99 inclus, puis compare ce nombre au paramètre `randomThreshold` : si ce dernier est strictement plus grand, le mode aléatoire est utilisé.
 
@@ -63,7 +63,7 @@ Fonction :
 static int ComputerChoosePiece(int randomThreshold=100);
 ```
 
-Équivalent pour l'ordinateur de la fonction utilisée par le joueur [ici](https://github.com/PictElm/Quartoto/wiki/Game#Choisir-une-pièce).
+Équivalent pour l'ordinateur de la fonction utilisée par le [joueur](https://github.com/PictElm/Quartoto/wiki/Game#Choisir-une-pi%C3%A8ce).
 
 Cette fonction tire un nombre aléatoire entre 0 et 99 inclus, puis compare ce nombre au paramètre `randomThreshold` : si ce dernier est strictement plus grand, le mode aléatoire est utilisé.
 
