@@ -39,7 +39,7 @@ bool isPieceHaveHole = piece & FLAG_IS_HOLE != 0;
 ```
 
 L'usage de cette mécanique apporte plusieurs avantages stratégiques:
-* La génération de la pioche (liste de toutes les pièces) correstpond  rempire la liste `piecesLefts` des entiers naturel de `0` à `SIZE * SIZE` (nombre de case sur le plateau).
+* La génération de la pioche (liste de toutes les pièces) correstpond  rempire la liste `piecesLefts` des entiers naturel de `0` à `SIZE * SIZE - 1` (nombre de case sur le plateau).
 * Les test logique de fin de partie correspondent simplement à des tests logiques 'et' cummulatifs (voir [Fin de partie](https://github.com/PictElm/Quartoto/wiki/Main#Fin-de-partie))
 * Le chargement des chaînes de caractères correspondant à l'affichage des chaque pièces est simplifié (voir [Affichage](https://github.com/PictElm/Quartoto/wiki/Display#Chargement))
 * On peut étendre le principe du Quarto à un plateau de 2x2, 4x4, 8x8 ou même plus, en utilisant les `SIZE` premier bits.
