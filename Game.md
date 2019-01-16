@@ -89,8 +89,8 @@ Durant le "véritable calcul de la fin de partie", on prend en compte si le joue
 
 x | A utilisée l'option | N'a pas utilisée l'option
 --- | --- | ---
-Il y a un **Quarto!** | Le joueur gagne | La partie continue
-Il n'y a pas **Quarto!** | Le joueur perd la partie | La  partie continue
+Il y a un **Quarto!** | Le joueur gagne la partie | La partie continue
+Il n'y a pas **Quarto!** | Le joueur perd et l'adversaire gagne | La  partie continue
 
 ---
 
