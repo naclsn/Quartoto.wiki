@@ -19,7 +19,7 @@ Fonction :
 static int[] ChooseTile(int pieceToPlace);
 ```
 
-Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Placer-une-pi%C3%A8ce)) retourne un tableau de 2 entiers : `new int { x, y };`. Ces coordonnées représente la case ciblée où il veut placer sa pièce.
+Cette fonction (et son équivalent pout l'[ordinateur](https://github.com/PictElm/Quartoto/wiki/Computer#Placer-une-pi%C3%A8ce)) retourne un tableau de 2 entiers : `new int { x, y }`. Ces coordonnées représente la case ciblée où il veut placer sa pièce.
 
 On utilise alors `Console.ReadKey(true).Key` pour récupérer la touche entrée par l'utilisateur (`true` permet de ne pas l'afficher en même temps).
 On peut alors comparer cette valeur à :
