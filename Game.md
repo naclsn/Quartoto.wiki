@@ -4,6 +4,14 @@
 
 ---
 
+## Début d'une partie
+
+---
+
+## Ordre d'un tour
+
+---
+
 ## Placer une pièce
 
 Fonction :
