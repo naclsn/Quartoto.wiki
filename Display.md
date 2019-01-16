@@ -49,7 +49,7 @@ Fonction :
 static String[] DetailPiece(int piece);
 ```
 
-Chaque pièce est, pour la partie affichage, représentée par un tableau de chaîne de caractères de taille `TILE_SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Chargement-du-jeux)).
+Chaque pièce est, pour la partie affichage, représentée par un tableau de chaîne de caractères de taille `TILE_SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Chargement-du-jeu)).
 Ainsi l'affichage d'une pièce correspond à :
 * la sélection de la couleur avec le drapeaux correspondant (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#format-du-plateau)),
 * l'affichage _ligne par ligne_ de la pièce.
@@ -115,7 +115,7 @@ static void LoadGraphics();
 ```
 
 Charge les détails des pièces depuis le fichier `pieces.txt`.
-Les détails de chaque pièces sont stockés dans le tableau `piecesTextures`. Comme les pièce sont représenté (du point de vue du jeux) comme étant des entier de `0` à `SIZE * SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Format-du-plateau)), chaque pièce est également l'indice de ses détails dans ce tableau.
+Les détails de chaque pièces sont stockés dans le tableau `piecesTextures`. Comme les pièce sont représenté (du point de vue du jeu) comme étant des entier de `0` à `SIZE * SIZE` (depuis [ici](https://github.com/PictElm/Quartoto/wiki/Main#Format-du-plateau)), chaque pièce est également l'indice de ses détails dans ce tableau.
 
 Dans ce fichier, chaque ligne représente une pièce. Cet pièce est alors découpée horizontalement et chaque ligne est séparée par des `,` (virgule).
 Ainsi lors du chargement :
