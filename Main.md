@@ -44,6 +44,8 @@ L'usage de cette mécanique apporte plusieurs avantages stratégiques:
 * Le chargement des chaînes de caractères correspondant à l'affichage des chaque pièces est simplifié (voir [Affichage](https://github.com/PictElm/Quartoto/wiki/Display#Chargement))
 * On peut étendre le principe du Quarto à un plateau de 2x2, 4x4, 8x8 ou même plus, en utilisant les `SIZE` premier bits.
 
+Il est a noter que pour l'[affichage](https://github.com/PictElm/Quartoto/wiki/Display), seul le drapeau `FLAG_IS_COL1` est utiliser pour déterminer la couleur d'affichage. La forme des pièce est chargée depuis un fichier (ce qui permet effectivement d'étendre le principe à une autre taille de plateau en ajoutant les pièces manquantes).
+
 ---
 
 ## Chargement du jeu
